@@ -1,0 +1,412 @@
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<div class="tech-bac-container">
+    <div class="tech-main-frame">
+        <div class="tech-status-bar">
+            <span>MODUL: CÉLEGYENES_BAC_M_TEHNOLOGIC_v5.1</span>
+            <span id="tech-system-time">00:00:00</span>
+        </div>
+
+        <div class="tech-selector-zone">
+            <label for="tech-subiect-filter">> VÁLASSZ TEMATIKUS VIZSGABLOKKOT:</label>
+            <select id="tech-subiect-filter">
+                <option value="ALL">Minden kötelező anyagrész (Vegyes vizsga-szimuláció)</option>
+                <option value="I">I. FELADATSOR (Alapok: Halmazok, Egyenletek, Pénzügyi számítások, Geometria)</option>
+                <option value="II">II. FELADATSOR (Lineáris algebra és struktúrák: Mátrixok, Polinomok, Műveletek)</option>
+                <option value="III">III. FELADATSOR (Matematikai analízis: Differenciál- és integrálszámítás)</option>
+            </select>
+        </div>
+
+        <div id="tech-task-card" class="tech-image-canvas">
+            <div class="tech-canvas-watermark">MINISTERUL_EDUCATIEI_M_TEHNOLOGIC_STANDARD</div>
+            <div id="tech-task-title-tag">RENDSZER KÉSZ</div>
+            <div id="tech-image-content-area">
+                $$\text{Kattints az [ÚJ FELADAT GENERÁLÁSA] gombra az indításhoz.}$$
+            </div>
+        </div>
+
+        <div id="tech-formula-card" class="tech-result-box tech-border-blue">
+            <span class="tech-box-label">[Szükséges elméleti összefüggés és hivatalos képlet]:</span>
+            <div id="tech-formula-inside"></div>
+        </div>
+
+        <div id="tech-solution-card" class="tech-result-box tech-border-yellow">
+            <span class="tech-box-label">[Részletes, lépésről lépésre kidolgozott magyar nyelvű levezetés]:</span>
+            <div id="tech-solution-inside"></div>
+        </div>
+
+        <div id="tech-motivation-area"></div>
+
+        <div class="tech-control-panel">
+            <button id="btn-tech-generate" class="tech-btn-main">Új feladat generálása</button>
+            <button id="btn-tech-formula" class="tech-btn-sub b-blue" disabled>Következő: Képlet</button>
+            <button id="btn-tech-solution" class="tech-btn-sub b-yellow" disabled>Következő: Megoldás</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .tech-bac-container {
+        --b-dark: #05060f;
+        --b-card: #0c0e1a;
+        --g-neon: #00ff41;
+        --b-neon: #00e5ff;
+        --y-neon: #ffff00;
+        --w-text: #ffffff;
+        
+        background-color: var(--b-dark);
+        padding: 20px;
+        font-family: 'Share Tech Mono', 'Courier New', monospace;
+        color: var(--w-text);
+        border-radius: 12px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.85);
+        margin: 20px auto;
+        max-width: 950px;
+        box-sizing: border-box;
+    }
+
+    .tech-main-frame {
+        background: rgba(5, 6, 15, 0.98);
+        border: 2px solid var(--g-neon);
+        padding: 50px 20px 20px 20px;
+        position: relative;
+        border-radius: 8px;
+    }
+
+    .tech-status-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: var(--g-neon);
+        color: #000;
+        font-weight: bold;
+        padding: 6px 15px;
+        font-size: 0.9rem;
+        display: flex;
+        justify-content: space-between;
+        box-sizing: border-box;
+    }
+
+    .tech-selector-zone {
+        background: rgba(255, 255, 255, 0.02);
+        padding: 12px;
+        border-radius: 6px;
+        border: 1px dashed #2a2e45;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .tech-selector-zone label {
+        font-weight: bold;
+        color: var(--g-neon);
+        font-size: 0.95rem;
+    }
+
+    .tech-selector-zone select {
+        background: #111322;
+        color: #fff;
+        border: 1px solid var(--g-neon);
+        padding: 8px 12px;
+        font-family: inherit;
+        font-size: 0.95rem;
+        border-radius: 4px;
+        cursor: pointer;
+        outline: none;
+    }
+
+    .tech-image-canvas {
+        background-color: #ffffff;
+        border: 4px solid #fff;
+        border-radius: 6px;
+        padding: 35px 15px;
+        color: #000000;
+        position: relative;
+        box-shadow: inset 0 0 20px rgba(0,0,0,0.15), 0 8px 25px rgba(0,0,0,0.5);
+        margin-bottom: 20px;
+        min-height: 180px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .tech-canvas-watermark {
+        position: absolute;
+        bottom: 5px;
+        right: 10px;
+        font-size: 0.65rem;
+        color: rgba(0, 0, 0, 0.25);
+        letter-spacing: 1px;
+    }
+
+    #tech-task-title-tag {
+        position: absolute;
+        top: 8px;
+        left: 12px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        background: #000;
+        color: var(--g-neon);
+        padding: 3px 8px;
+        border-radius: 3px;
+    }
+
+    #tech-image-content-area {
+        width: 100%;
+        text-align: left;
+        color: #000000 !important;
+        line-height: 1.5;
+        white-space: pre-line;
+    }
+
+    /* Kényszerítjük a MathJax elemeket, hogy feketék legyenek a fehér lapon */
+    .tech-image-canvas .MathJax, 
+    .tech-image-canvas .mjx-chtml,
+    .tech-image-canvas math {
+        color: #000000 !important;
+    }
+
+    .tech-result-box {
+        display: none;
+        margin: 15px 0;
+        padding: 20px;
+        background: var(--b-card);
+        border-radius: 6px;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        white-space: pre-line;
+    }
+
+    .tech-border-blue { border-left: 6px solid var(--b-neon); }
+    .tech-border-yellow { border-left: 6px solid var(--y-neon); }
+
+    .tech-box-label {
+        font-size: 0.85rem;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    #tech-formula-inside { color: var(--b-neon); }
+    #tech-solution-inside { color: #ffffff; }
+
+    #tech-motivation-area {
+        min-height: 25px;
+        text-align: center;
+        color: var(--g-neon);
+        font-size: 1.1rem;
+        margin: 20px 0 10px 0;
+        font-weight: bold;
+        border-top: 1px dashed rgba(0, 255, 65, 0.15);
+        padding-top: 12px;
+    }
+
+    .tech-control-panel {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr 1fr;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .tech-control-panel button {
+        font-family: inherit;
+        padding: 14px 8px;
+        font-size: 1rem;
+        text-transform: uppercase;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+    }
+
+    .tech-btn-main { background: transparent; border: 2px solid var(--g-neon); color: var(--g-neon); }
+    .tech-btn-main:hover:not(:disabled) { background: var(--g-neon); color: #000; box-shadow: 0 0 12px var(--g-neon); }
+    .tech-btn-sub { background: transparent; }
+    .b-blue { border: 2px solid var(--b-neon); color: var(--b-neon); }
+    .b-blue:hover:not(:disabled) { background: var(--b-neon); color: #000; box-shadow: 0 0 12px var(--b-neon); }
+    .b-yellow { border: 2px solid var(--y-neon); color: var(--y-neon); }
+    .b-yellow:hover:not(:disabled) { background: var(--y-neon); color: #000; box-shadow: 0 0 12px var(--y-neon); }
+
+    .tech-control-panel button:disabled {
+        border-color: #1a1c2e !important;
+        color: #1a1c2e !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        cursor: not-allowed;
+    }
+
+    @media (max-width: 768px) {
+        .tech-control-panel { grid-template-columns: 1fr; }
+        .tech-result-box { font-size: 1rem; }
+    }
+</style>
+
+<script>
+    (function() {
+        const db = [
+            // ==================== I. FELADATSOR ====================
+            {
+                subiect: "I",
+                tag: "I. Tétel / 1. Téma: Progressziók",
+                task: "$$\\text{Határozzon meg egy olyan }(a_n)_{n \\ge 1}\\text{ számtani haladványt (progresie aritmetică), }$$\n$$\\text{amelyben: }a_3 = 2\\text{ és }a_5 = 8.$$\n$$\\text{Számítsa ki a haladvány első tagját }(a_1)\\text{ és a differenciáját }(r)\\text{!}$$",
+                formula: "A számtani haladvány általános tagjának képlete:\n$$a_n = a_1 + (n-1) \\cdot r$$\nBármely két ismert tag esetén felírható a különbségi egyenlet:\n$$a_m = a_k + (m-k) \\cdot r$$",
+                solution: "Alkalmazzuk a tagok közötti összefüggést az $a_5$ és $a_3$ értékekre:\n$$a_5 = a_3 + (5-3) \\cdot r$$\n$$8 = 2 + 2r$$\n\nRendezzük az egyenletet a differencia ($r$) kiszámításához:\n$$2r = 8 - 2$$\n$$2r = 6 \\implies r = 3$$\n\nMost határozzuk meg az első tagot ($a_1$) az $a_3$ felírásával:\n$$a_3 = a_1 + 2r$$\n$$2 = a_1 + 2 \\cdot 3$$\n$$2 = a_1 + 6$$\n$$a_1 = 2 - 6 \\implies a_1 = -4$$\n\nVégeredmény:\n$$a_1 = -4, \\quad r = 3$$",
+                motivation: "A haladványok szinte minden hivatalos vizsgalap első feladatában szerepelnek. Ha ezt az összefüggést megjegyzed, megvan az első 5 pontod!"
+            },
+            {
+                subiect: "I",
+                tag: "I. Tétel / 2. Téma: Függvények - Metszéspontok",
+                task: "$$\\text{Adott az }f: \\mathbb{R} \\rightarrow \\mathbb{R}, \\ f(x) = 4x - 9\\text{ függvény.}$$\n$$\\text{Határozza meg azt az }a\\text{ valós számot, amelyre a függvény}$$\n$$\\text{grafikus képe metszi az első koordinátatengelyt a fix pontban, azaz:}$$\n$$f(a) = a$$",
+                formula: "Az $f(a) = a$ összefüggés megoldásához az $f(x)$ kifejezésében szereplő összes $x$ változót helyettesítsük be az $a$ paraméterrel, majd oldjuk meg az így kapott elsőfokú egyenletet.",
+                solution: "Írjuk fel a helyettesítést a megadott függvényképlet alapján:\n$$4a - 9 = a$$\n\nRendezzük az egyenletet úgy, hogy az ismeretlenek a bal oldalon legyenek:\n$$4a - a = 9$$\n$$3a = 9$$\n\nOsszuk el az egyenlet mindkét oldalát 3-mal:\n$$a = \\frac{9}{3} \\implies a = 3$$\n\nVégeredmény:\n$$a = 3$$",
+                motivation: "A függvényérték behelyettesítése vagy a tengelyekkel való metszéspont meghatározása a 2-es feladat fix pontszerző helye."
+            },
+            {
+                subiect: "I",
+                tag: "I. Tétel / 3. Téma: Iracionális egyenletek",
+                task: "$$\\text{Oldja meg a valós számok halmazán a következő négyzetgyökös egyenletet:}$$\n$$\\sqrt{2x - 1} = x$$",
+                formula: "Az iracionális egyenlet megoldásának lépései:\n1. Emeljük négyzetre mindkét oldalt: $2x - 1 = x^2$\n2. Oldjuk meg a másodfokú egyenletet.\n3. Kötelezően ellenőrizzük a kapott gyököket az eredeti egyenletben!",
+                solution: "Emeljük négyzetre az egyenlet mindkét oldalát:\n$$2x - 1 = x^2$$\n\nRendezzük nullára a kifejezést a másodfokú egyenlet standard alakjához:\n$$x^2 - 2x + 1 = 0$$\n\nVegyük észre, hogy ez een nevezetes azonosság: $(x-1)^2 = 0$\nDe megoldhatjuk a Delta-képlettel is:\n$$\\Delta = (-2)^2 - 4 \\cdot 1 \\cdot 1 = 4 - 4 = 0$$\n$$x = \\frac{-(-2) \\pm 0}{2 \\cdot 1} = \\frac{2}{2} = 1$$\n\nKötelező ellenőrzés az eredeti egyenletbe behelyettesítve:\n$$\\sqrt{2(1) - 1} = 1 \\implies \\sqrt{1} = 1 \\quad \\text{(Igaz)}$$\n\nVégeredmény:\n$$x = 1$$",
+                motivation: "Gyökös vagy logaritmusos egyenlet garantáltan lesz a 3-as helyen. A négyzetre emelés után az ellenőrzés elengedhetetlen a teljes pontszámhoz!"
+            },
+            {
+                subiect: "I",
+                tag: "I. Tétel / 4. Téma: Százalékszámítás",
+                task: "$$\\text{Egy árucikk ára egy }30\\%\\text{-os drágítás (scumpire) után }325\\text{ lej lett.}$$\n$$\\text{Határozza meg az árucikk eredeti árát a drágítás előtt!}$$",
+                formula: "Jelölje $x$ az árucikk eredeti árát. A $p\\%$-os drágítás utáni ár felírási képlete:\n$$x + \\frac{p}{100} \\cdot x = \\text{Új ár}$$",
+                solution: "Helyettesítsük be a feladatban megadott adatokat ($p = 30$, Új ár = $325$):\n$$x + \\frac{30}{100} \\cdot x = 325$$\n$$x + 0,3x = 325$$\n\nVonjuk össze az egynemű kifejezéseket a bal oldalon:\n$$1,3x = 325$$\n\nFejezzük ki az eredeti árat ($x$):\n$$x = \\frac{325}{1,3}$$\n$$x = 250$$\n\nVégeredmény:\nAz objektum eredeti ára 250 lej volt.",
+                motivation: "A pénzügyi feladatoknál (drágítás, olcsóbbítás, áfa-számítás) mindig az eredeti 100%-ból kell kiindulni. Könnyű és logikus 5 pont!"
+            },
+            {
+                subiect: "I",
+                tag: "I. Tétel / 5. Téma: Analitikus geometria",
+                task: "$$\\text{Az }xOy\\text{ koordináta-rendszerben adottak az }A(6, 8)\\text{ és }B(8, 4)\\text{ pontok, }$$\n$$\\text{valamint az }M\\text{ pont, amely az }OA\\text{ szakasz felezőpontja (}O\\text{ az origó).}$$\n$$\\text{Mutassa meg, hogy az }OBM\\text{ háromszög egyenlő szárú (triunghi izoscel)!}$$",
+                formula: "Az $O(0,0)$ és $A(x_A, y_A)$ szakasz felezőpontjának koordinátái:\n$$x_M = \\frac{x_O + x_A}{2}, \\quad y_M = \\frac{y_O + y_A}{2}$$\nKét pont távolságának (szakasz hosszának) képlete:\n$$d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$",
+                solution: "Számítsuk ki az $M$ felezőpont koordinátáit, tudva, hogy $O(0,0)$ és $A(6,8)$:\n$$x_M = \\frac{0 + 6}{2} = 3, \\quad y_M = \\frac{0 + 8}{2} = 4 \\implies M(3,4)$$\n\nSzámítsuk ki az $OB$ szakasz hosszát, ahol $O(0,0)$ és $B(8,4)$:\n$$OB = \\sqrt{(8-0)^2 + (4-0)^2} = \\sqrt{64 + 16} = \\sqrt{80}$$\n\nSzámítsuk ki az $BM$ szakasz hosszát, ahol $B(8,4)$ és $M(3,4)$:\n$$BM = \\sqrt{(3-8)^2 + (4-4)^2} = \\sqrt{(-5)^2 + 0^2} = \\sqrt{25} = 5$$\n\nSzámítsuk ki az $OM$ szakasz hosszát:\n$$OM = \\sqrt{(3-0)^2 + (4-0)^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$$\n\nMivel $BM = OM = 5$, az $OBM$ háromszögnek van két egyenlő oldala, tehát valóban egyenlő szárú.",
+                motivation: "Az 5-ös feladat geometriai koordinátákat kér. A szakaszfelezés és a távolságképlet magabiztos használata alapkövetelmény."
+            },
+
+            // ==================== II. FELADATSOR ====================
+            {
+                subiect: "II",
+                tag: "II. Tétel / 1. a) pont: Mátrixok és determinánsok",
+                task: "$$\\text{Adott az alábbi másodrendű mátrix, ahol }a\\text{ valós szám:}$$\n$$M(a) = \\begin{pmatrix} a+1 & 4 \\\\ -1 & a-4 \\end{pmatrix}$$\n$$\\text{Igazolja, hogy teljesül az alábbi egyenlőség: }\\det(M(0)) = 0$$",
+                formula: "Egy tetszőleges $2 \\times 2$-es mátrix determinánsának kiszámítási képlete:\n$$\\det \\begin{pmatrix} A & B \\\\ C & D \\end{pmatrix} = A \\cdot D - B \\cdot C$$",
+                solution: "Helyettesítsük be az $a = 0$ értéket a paraméteres mátrixba:\n$$M(0) = \\begin{pmatrix} 0+1 & 4 \\\\ -1 & 0-4 \\end{pmatrix} = \\begin{pmatrix} 1 & 4 \\\\ -1 & -4 \\end{pmatrix}$$\n\nSzámítsuk ki a kapott mátrix determinánsát a főátló és mellékátló segítségével:\n$$\\det(M(0)) = 1 \\cdot (-4) - 4 \\cdot (-1)$$\n$$\\det(M(0)) = -4 - (-4)$$\n$$\\det(M(0)) = -4 + 4 = 0$$\n\nAz állítást ezzel sikeresen igazoltuk.",
+                motivation: "A II. Tétel 1. a) pontja a legkönnyebb 5 pont a teljes második részben! Csak behelyettesítesz és keresztbe szorzol."
+            },
+            {
+                subiect: "II",
+                tag: "II. Tétel / 2. a) pont: Műveleti törvények",
+                task: "$$\\text{A valós számok halmazán értelmezzük a következő belső műveletet:}$$\n$$x \\circ y = xy + 4(x + y)$$\n$$\\text{Igazolja, hogy az alábbi számpárra teljesül az állítás: }1 \\circ 2 = 14$$",
+                formula: "A belső műveletek esetén az első szám értékét behelyettesítjük az $x$ helyére, a második szám értékét pedig az $y$ helyére a megadott szabály szerint.",
+                solution: "Alkalmazzuk a szabályt az $x = 1$ és $y = 2$ értékekre:\n$$1 \\circ 2 = 1 \\cdot 2 + 4(1 + 2)$$\n\nVégezzük el a műveleteket a matematikai sorrendnek megfelelően:\n$$1 \\circ 2 = 2 + 4(3)$$\n$$1 \\circ 2 = 2 + 12 = 14$$\n\nAz egyenlőség igaz, az állítást igazoltuk.",
+                motivation: "A struktúrák a) pontja szintén tisztán számtani alapműveletekből áll. Figyelj a zárójelekre!"
+            },
+
+            // ==================== III. FELADATSOR ====================
+            {
+                subiect: "III",
+                tag: "III. Tétel / 1. a) pont: Differenciálszámítás",
+                task: "$$\\text{Adott az }f: \\mathbb{R} \\rightarrow \\mathbb{R}, \\ f(x) = \\frac{1}{x^2 + 4x + 5}\\text{ függvény.}$$" +
+                     "$$\\text{Mutassa meg, hogy a függvény elsőrendű deriváltja megegyezik az alábbi kifejezéssel:}$$" +
+                     "$$f^{\\prime}(x) = \\frac{-2(x + 2)}{(x^2 + 4x + 5)^2}$$",
+                formula: "Az $\\frac{1}{u}$ alakú összetett függvény deriválási szabálya:\n$$\\left( \\frac{1}{u} \\right)^{\\prime} = - \\frac{u^{\\prime}}{u^2}$$\nAlapvető deriváltak: $(x^2)^{\\prime} = 2x, \\ (4x)^{\\prime} = 4, \\ (5)^{\\prime} = 0$.",
+                solution: "Alkalmazzuk a láncszabályt a nevezőben lévő kifejezésre mint $u$-ra:\n$$f^{\\prime}(x) = - \\frac{(x^2 + 4x + 5)^{\\prime}}{(x^2 + 4x + 5)^2}$$\n\nDeriváljuk le a számlálóban lévő polinomot tagonként:\n$$(x^2 + 4x + 5)^{\\prime} = 2x + 4 + 0 = 2x + 4$$\n\nHelyezzük vissza a kapott deriváltat a tört számlálójába:\n$$f^{\\prime}(x) = - \\frac{2x + 4}{(x^2 + 4x + 5)^2}$$\n\nEmeljünk ki a számlálóból 2-t, hogy megkapjuk a kért szorzat alakot:\n$$f^{\\prime}(x) = \\frac{-2(x + 2)}{(x^2 + 4x + 5)^2}$$\n\nAz állítást ezzel igazoltuk.",
+                motivation: "A III. tétel 1. a) feladatában a végeredményt előre leírja a vizsgalap! Ha nem jön ki az eredmény, tudod, hogy hol rontottad el a számolást."
+            },
+            {
+                subiect: "III",
+                tag: "III. Tétel / 2. a) pont: Integrálszámítás",
+                task: "$$\\text{Adott az }f: \\mathbb{R} \\rightarrow \\mathbb{R}, \\ f(x) = 5x^2 + 2x + 1\\text{ függvény.}$$\n$$\\text{Igazolja, hogy az alábbi határozott integrál értéke pontosan ennyi:}$$\n$$\\int_{0}^{1} (f(x) - 2x) \\, dx = \\frac{8}{3}$$",
+                formula: "A határozott integrál kiszámítása a Newton-Leibniz tétellel történik:\n$$\\int_{a}^{b} g(x)\\,dx = G(b) - G(a)$$\nahol a hatvány integrálási szabálya: $\\int x^n \\, dx = \\frac{x^{n+1}}{n+1}$",
+                solution: "Először egyszerűsítsük az integrálandó függvényt a kivonás elvégzésével:\n$$f(x) - 2x = (5x^2 + 2x + 1) - 2x = 5x^2 + 1$$\n\nÍrjuk fel a primitív függvényt tagonként az integrálási szabályok alapján:\n$$\\int_{0}^{1} (5x^2 + 1) \\, dx = \\left[ 5 \\cdot \\frac{x^3}{3} + x \\right]_{0}^{1}$$\n\nHelyettesítsük be a felső határt ($1$):\n$$\\left( 5 \\cdot \\frac{1^3}{3} + 1 \\right) = \\frac{5}{3} + 1 = \\frac{5+3}{3} = \\frac{8}{3}$$\n\nHelyettesítsük be az alsó határt ($0$):\n$$\\left( 5 \\cdot \\frac{0^3}{3} + 0 \\right) = 0$$\n\nVonjuk ki a két értéket egymásból a tétel szerint:\n$$\\frac{8}{3} - 0 = \\frac{8}{3}$$\n\nAz állítást ezzel maradéktalanul igazoltuk.",
+                motivation: "Az integrál a) alpontja szinte mindig polinomra vezethető vissza. Figyelj a közös nevezőre hozásra a törteknél!"
+            }
+        ];
+
+        const motivations = [
+            "✨ Kiváló! Ez a feladattípus pontosan 5 pontot ér az igazi vizsgán. Már közelebb vagy a sikerhez!",
+            "💪 Megvan a logikája! Ha ezt a lépéssorozatot megjegyzed, az átmenő jegyed teljesen garantált.",
+            "🚀 Így kell ezt csinálni! A technológiai profilú érettségi titka a sablonfeladatok pontos begyakorlása.",
+            "🎯 Remek levezetés. Az előjelekre és a törtek egyszerűsítésére figyelj, és nem érhet meglepetés!"
+        ];
+
+        let selectedTask = null;
+
+        const filterSelect = document.getElementById('tech-subiect-filter');
+        const imageContent = document.getElementById('tech-image-content-area');
+        const titleTag = document.getElementById('tech-task-title-tag');
+        const formulaCard = document.getElementById('tech-formula-card');
+        const formulaInside = document.getElementById('tech-formula-inside');
+        const solutionCard = document.getElementById('tech-solution-card');
+        const solutionInside = document.getElementById('tech-solution-inside');
+        const motivationArea = document.getElementById('tech-motivation-area');
+
+        const btnGen = document.getElementById('btn-tech-generate');
+        const btnForm = document.getElementById('btn-tech-formula');
+        const btnSol = document.getElementById('btn-tech-solution');
+
+        setInterval(() => {
+            const d = new Date();
+            document.getElementById('tech-system-time').textContent = d.toTimeString().split(' ')[0];
+        }, 1000);
+
+        btnGen.addEventListener('click', () => {
+            formulaCard.style.display = 'none';
+            solutionCard.style.display = 'none';
+            motivationArea.textContent = ""; 
+
+            btnForm.disabled = false;
+            btnSol.disabled = true;
+
+            const filterValue = filterSelect.value;
+            let pool = db;
+            if (filterValue !== 'ALL') {
+                pool = db.filter(item => item.subiect === filterValue);
+            }
+
+            selectedTask = pool[Math.floor(Math.random() * pool.length)];
+
+            titleTag.textContent = selectedTask.tag;
+            imageContent.innerHTML = selectedTask.task;
+            
+            if(window.MathJax) {
+                MathJax.typesetPromise ? MathJax.typesetPromise() : MathJax.typeset();
+            }
+        });
+
+        btnForm.addEventListener('click', () => {
+            formulaInside.innerHTML = selectedTask.formula;
+            formulaCard.style.display = 'block';
+            
+            btnForm.disabled = true;
+            btnSol.disabled = false;
+            
+            if(window.MathJax) {
+                MathJax.typesetPromise ? MathJax.typesetPromise() : MathJax.typeset();
+            }
+        });
+
+        btnSol.addEventListener('click', () => {
+            solutionInside.innerHTML = selectedTask.solution;
+            solutionCard.style.display = 'block';
+            
+            btnSol.disabled = true;
+            motivationArea.textContent = motivations[Math.floor(Math.random() * motivations.length)];
+            
+            if(window.MathJax) {
+                MathJax.typesetPromise ? MathJax.typesetPromise() : MathJax.typeset();
+            }
+        });
+    })();
+</script>
